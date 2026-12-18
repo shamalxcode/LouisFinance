@@ -1,0 +1,45 @@
+﻿6,RAF: Driver,0,1
+7,RAF: Motorcyclist,0,1
+8,RAF: Motorcycle Passenger,NULL,1
+9,RAF: Passenger,NULL,1
+10,RAF: Cyclist,NULL,1
+11,Bridging (Taurus),NULL,1
+12,Med. Negligence,NULL,0
+13,PRASA,0,1
+14,Public Liability,NULL,1
+15,RAF: Imported matter,NULL,0
+21,PRASA (CC),NULL,1
+22,Public Liability CC,NULL,1
+23,DePuy (CC),NULL,1
+24,Bridging of (Contingency) Fees,1,1
+25,RAF - Imported Matter,NULL,0
+26,Not Set,0,0
+27,Medical Negligence,0,1
+28,RAF - Passenger (a),NULL,0
+29,RAF: Pedestrian,0,1
+30,RAF - Driver,NULL,0
+31,RAF: Loss of Support,0,1
+32,RAF - Loss of Support (reserve),NULL,0
+33,RAF - Pedestrian (reserve),NULL,0
+34,RAF - Cyclist (reserve),NULL,0
+35,RAF - Driver (reserve),NULL,0
+36,RAF - Motorcycle Passenger (reserve),NULL,0
+37,RAF - Motorcyclist (reserve),NULL,0
+38,RAF - Passenger (reserve),NULL,0
+39,Bridging of Duplicate Payments,NULL,1
+40,Bridging of Disbursements,1,1
+41,Cost not yet taxed,0,0
+42,Secure Finance_Bridging of Fees,0,1
+43,Settlement Finance,NULL,1
+44,Secure Finance_Disbursements,0,1
+45,Secure Finance_RAF: Loss of Support,0,1
+46,Secure Finance_RAF: Pedestrian,0,1
+47,Secure Finance_RAF: Driver,0,1
+48,Secure Finance_RAF: Motorcyclist,0,1
+49,Secure Finance_RAF: Motorcycle Passenger,0,1
+50,Secure Finance_RAF: Passenger,0,1
+51,Secure Finance_RAF: Cyclist,0,1
+52,Bridging of (Contingency) Fees_General Damages,1,1
+53,Bridging of (Contingency) Fees_Loss of Income,1,1
+54,Bridging of (Contingency) Fees_Loss of Support,1,1
+55,Bridging of (Contingency) Fees_Medical Negligence,1,1

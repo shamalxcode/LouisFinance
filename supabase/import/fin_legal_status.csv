@@ -1,0 +1,43 @@
+﻿9,Summons Issued,10,1
+10,Plea received,30,1
+11,Pre-trial held,90,1
+12,Awaiting first trial date (Merits and Quantum),130,1
+13,Settled / Court order - awaiting payment,400,1
+14,Merits settled - summons to be issued,0,0
+15,Not Set,0,0
+16,Matter set down for Trial (Quantum),350,1
+17,Applied for Case Management,72,1
+18,Case Management Date Received,75,1
+19,Loaded on RNYP (Quantum),700,1
+20,Matter set down for Trial (Merits & Quantum),150,1
+21,Postponed - awaiting new trial date,250,1
+22,Loaded on RNYP (Merits costs),650,1
+23,Payment received from RAF,850,1
+24,Claim Lodged with RAF,8,1
+25,Loaded on RNYP (Quantum Costs),750,1
+26,Loaded on RNYP,800,1
+27,Application to Compel,65,1
+28,Cost not yet taxed,600,1
+29,Obtaining reports prior to lodgment (with RAF),1,1
+30,Default Judgement,55,1
+31,Awaiting quantum trial date,300,1
+32,Interlocutory Application,70,1
+33,Payment received from Defendant,900,1
+34,Notice i.t.o. Rule 37 Pre-Trial,77,1
+35,Application for Trial Date,100,1
+36,Notice of Intention to Defend,25,1
+37,Notice of Removal,200,1
+38,Settled/Court Order (GD) awaiting payment,450,1
+39,Settled/Court Order (LE) awaiting payment,500,1
+40,Writ of Execution issued,550,1
+41,Recoveries,1000,1
+43,Rule 36 Notice Issued,32,1
+45,Rule 41 A Mediation Notice,15,1
+47,Rule 41 A Amplified Mediation Notice,120,1
+49,Apply for Default Judgement,40,1
+51,Matter set down for Default Judgement,50,1
+53,Request Discovery,35,1
+55,Matter set down for Pre-Trial,80,1
+57,Awaiting new trial date (Merits),135,1
+59,"Costs taxed, awaiting payment",610,1
+61,Mediation Date / Held,125,1

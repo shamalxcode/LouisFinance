@@ -1,0 +1,216 @@
+﻿1,Annexure 3.2_Audited Financial Statements,Client,1
+2,Annexure 1_Application Form,Client,1
+3,Annexure 3.4_12 month Cash Flow Statement,Client,1
+4,Annexure 2.2_Attorney's Fidelity Fund Certificate,Client,1
+5,Annexure 3.6_Trust Bank Account Statements,Client,1
+6,Annexure 3.5_Business Bank Account Statements,Client,1
+7,Principle Facility Agreement,Client,1
+8,Fee Agreement (with claimant),Matter,1
+9,Proof of merits settled (by Settlement agreement),Matter,1
+10,Proof of merits settled (by Court order),Matter,1
+11,Claimant's Affidavit,Matter,1
+12,RAF 1,Matter,1
+13,RAF 4,Matter,1
+14,Medico legal report,Matter,1
+15,Accident Report / SAPS Report,Matter,1
+16,Signed Pre-trial minutes,Matter,1
+17,Notice of Set Down (Quantum),Matter,1
+18,Evaluation / matter summary,Matter,1
+19,Invoice to be paid,Drawdown,1
+20,Proof of Historic Disbursements,Drawdown,0
+21,Proof of previous Drawdown,Drawdown,1
+22,Signed Client Matter Loan Agreement (CMLA),Matter,1
+23,Issued summons (inclu. Particulars of Claim),Matter,1
+24,Plea,Matter,1
+25,PRASA Medico-legal Appointment Instruction,Matter,1
+26,Draft Client Matter Loan Agreement (CMLA),Matter,1
+27,Proof of quantum settled (Settlement agreement),Matter,1
+28,Proof of payment,Drawdown,1
+29,Draft Client Matter Facility Increase Agreement,Matter,1
+30,Signed Client Matter Facility Increase Agreement,Matter,1
+31,Proof of quantum settled (Court order),Matter,1
+32,Draft Roll-Over Agreement,Matter,0
+33,Signed Roll-Over Agreement,Matter,0
+34,Settlement Request,System,1
+35,Roll Over Application Form,Roll Over,1
+36,Proof of Legal Status,Roll Over,1
+37,Proof of Estimated Quantum,Roll Over,1
+38,Notice of Set Down (Roll Over),Roll Over,1
+39,Draft Client Matter Roll Over Agreement,Extension of Term,1
+40,Signed Client Matter Roll Over Agreement,Extension of Term,1
+41,Proof of Merits Settled (Court Order),Roll Over,0
+42,Proof of Merits Settled (Settlement Agreement),Roll Over,0
+43,Matter Statement,System,1
+44,Drawdown Request Form (Bridging),Matter,1
+45,CF Signed Client Matter Loan Agreement (CMLA),Matter,1
+46,CF Signed Client Matter Facility Increase Agreement,Matter,1
+47,CF Signed Roll-Over Agreement,Matter,1
+48,Christopher Discounting Solutions Confirmation,Client,1
+49,Proof of Finalized Quantum,Matter,1
+50,Party & Party Bill of Costs,Matter,1
+51,Death Certificate,Matter,1
+52,Birth Certificate of Financial Dependent,Matter,1
+53,Practice Note,Matter,1
+54,Notice of Set Down for Judicial Pre-trial,Matter,1
+55,Certificate of Trial Readiness,Matter,1
+56,Quantum Assessment (by attorney),Matter,1
+57,Copy of Claimant's ID document,Matter,1
+58,Proof of Bank Details,Client,1
+59,Verification of bank details,Service Provider,1
+60,Medical Records,Matter,1
+61,RNYP (Requested Not Yet Paid),Matter,1
+62,First Deed of Amendment (PFA),Client,1
+63,Second Deed of Amendment (PFA),Client,1
+64,Notice of Set Down (Merits),Matter,1
+65,Copy of ID - first additional ID,Matter,1
+66,Copy of ID - second additional ID,Matter,1
+67,Copy of ID - third additional ID,Matter,1
+68,Postponement,Matter,1
+69,Proof of Income,Matter,1
+70,Actuarial Report,Matter,1
+71,Master Discounting Agreement (MDA),Client,1
+72,Schedule to MDA (1),Client,1
+73,Cession & Pledge (Discounting),Client,1
+74,Resolutions,Client,1
+75,Matter Classification (green),Matter,1
+76,Schedule to Cession & Pledge (1),Client,1
+77,Mandate to contact RAF,Client,1
+78,Guarantee & Indemnity Agreement,Client,1
+79,Schedule to Guarantee & Indemnity,Client,1
+80,Proof of Payment to Claimant,Matter,1
+81,Proof of Payment to Correspondent,Matter,1
+82,Proof of Payment of Fees,Matter,1
+83,Proof for Reservation Cancellation,Client Matter Invoice,1
+84,Third Deed of Amendment (PFA),Client,1
+85,Fourth Deed of Amendment (PFA),Client,1
+86,Signed Services (Triparte) Agreement and Schedules,Client,1
+87,Proof of Payment (manual),Matter,1
+88,Statement of Account (to Claimant),Matter,1
+89,Cession & Pledge (Loans),Client,1
+90,Undertaking for payment,Matter,1
+91,CF MATTER INVOICE,Matter,0
+92,Correspondence with RAF,Matter,1
+93,Notice of Substitution,Matter,1
+94,Notice of Application for Trial Date,Matter,1
+95,Section 17(4)(a) Undertaking,Matter,1
+96,Mandate to contact MEC,Matter,1
+97,Special Power of Attorney,Matter,1
+98,Return of Service,Matter,1
+99,Settlement Agreement,Client,1
+100,Annexure 3.7_Latest RNYP list,Client,1
+101,Annexure 4.3_List of Matters in Progress,Client,1
+102,Annexure 3.4_CIPC Certificate,Client,1
+103,Annexure 2.1_TPN Director Report,Client,1
+104,Annexure 2.1_TPN Company Report,Client,1
+105,Application for Facility Increase,Client,1
+106,Annexure 2.3_Director's ID,Client,1
+107,Annexure 1.6_Business Physical Address Confirmation,Client,1
+108,Annexure 2.4_Tax Clearance Certificate,Client,1
+109,Annexure 1.3_VAT Registration,Client,1
+110,Annexure 4.6_List of Advocates details,Client,1
+111,Annexure 4.7_List of Service Providers,Client,1
+112,Annexure 4.8_Copy of Fee Agreement,Client,1
+113,Annexure 3.9_Client SNYL (Settled Not Yet Loaded),Client,1
+114,Application to Compel,Matter,1
+115,Signed Facility Letter (Increase of existing facility),Client,1
+116,Proof of (RAF) Lodgement,Matter,1
+117,Facility Letter_Conditions Precedent,Client,1
+118,Annexure 3.3_Management Account Statements,Client,1
+119,Annexure 1.2_Company Registration Confirmation,Client,1
+120,Annexure 1.4_Income Tax Confirmation,Client,1
+121,Annexure 1.5_RAF Registration Confirmation,Client,1
+122,Annexure 1.7_Business Postal Address Confirmation,Client,1
+123,Annexure 1.11_Applicants Physical Address Confirmation,Client,1
+124,Annexure 1.12.1_Trust Account Confirmation,Client,1
+125,Annexure 1.13.1_Other Credit Facilities Confirmation,Client,1
+126,Annexure 1.13.2_Other Credit Facility Agreements,Client,1
+127,Annexure 1.14.1_Surety Confirmation by Applicants,Client,1
+128,Annexure 1.14.2_Surety Confirmation by Business,Client,1
+129,Annexure 3.8_RAF Remittance,Client,1
+130,Annexure 4.4_Current Trial Dates & Projected Settlements,Client,1
+131,Annexure 4.5_Settlements of past 6 months,Client,1
+132,Annexure 3.10_SARS Income Tax Statement,Client,1
+133,Annexure 3.11_SARS VAT Statement,Client,1
+134,Annexure 3.12_SARS EMP201 Statement,Client,1
+135,Annexure 1.12.2_Business Account Confirmation,Client,1
+136,CF_Client_Communication,Client,1
+137,Internal FNB Bank Verification,Client,1
+138,Internal FNB Bank Verification (SP),Service Provider,1
+139,Proof of Disbursements.CLF,Matter,1
+140,Resolution (Credit Committee),Client,1
+141,Block Settlement Letter,Matter,1
+142,Third Party Finance Documentation,Client,1
+143,PowerPoint,Client,1
+144,Credit Committee: further documents requested,Client,1
+145,Schedule to MDA (2),Client,1
+146,Schedule to Cession & Pledge (2),Client,1
+147,Termination of Mandate,Matter,1
+148,Incidental Credit Agreement,Matter,1
+149,Battling Line-up,Client,1
+150,G-Pay Docs,Client,1
+151,Proof of Payment to SP,Matter,1
+152,Settlement quote on disbursement facility,Matter,1
+153,Settlement quote on bridging facility,Matter,1
+154,Service Provider Sample Invoice,Client,1
+155,Payment Instruction for CCL,Client,1
+156,Acknowledgement of Session,Client,1
+157,Resolution (Board of Directors),Client,1
+158,Independent Witness Statement,Matter,1
+159,Acceptance of General Damages (settlement),Matter,1
+160,Joint Venture Agreement,Client,1
+161,Loan Agreement (project),Client,1
+162,Cession & Pledge (project),Client,1
+163,Annexure to Joint Venture Agreement,Client,1
+164,Attorneys Historical Disbursement List,Client,1
+165,Copy of Injured (deceasedâ€™s) ID document,Matter,1
+166,Collection Query Documentation,Matter,1
+167,Deed Search Document,Client,1
+168,Internal Practice Note,Client,1
+169,Memorandum of Agreement (Project),Client,1
+170,Fee Agreement with former Attorney,Matter,1
+171,Court Order Curator Ad Litem,Matter,1
+172,Appeal Document,Matter,1
+173,Advocates Invoice,Matter,1
+174,Proof of Locus Standi,Matter,1
+175,Directors Physical Address Confirmation,Client,1
+176,Default Judgement,Matter,1
+177,Interlocutory Application,Matter,1
+178,Set Down (Interlocutory Application),Matter,1
+179,Accident Reconstruction Report,Matter,1
+180,RAF TP 2,Matter,1
+181,HPCSA confirmation,Matter,1
+182,Practice note - Collections,Matter,1
+183,Notice of Intention to Defend,Matter,1
+184,ID verification,Matter,1
+185,BEE certificate,Client,1
+186,Notice i.t.o. Rule 37 Pre-Trial,Matter,1
+187,Notice of Removal,Matter,1
+188,SNYR (Settled not yet requested),Matter,1
+190,File Bundle Documents,Matter,1
+191,Writ of Execution,Matter,1
+192,Rule 41 A  Mediation Notice,Matter,1
+193,Correspondence,Matter,1
+195,Rule 36 Notice,Matter,1
+197,Rule 41 A (Amplified) Mediation Notice,Matter,1
+199,Letters of Executorship,Matter,1
+201,Application for Default Judgement,Matter,1
+203,Notice of Setdown (Default Judgment),Matter,1
+205,School Report,Matter,1
+207,Experian Consumer Profile,Client,1
+209,Experian Business Profile,Client,1
+211,TERC Agreement,Client,1
+213,Correspondent Fee Agreement,Matter,1
+215,Rule 35 Notice,Matter,1
+217,Notice of Set Down (Pre-Trial),Matter,1
+219,Copy of Special Power of Attorney,Client,1
+221,Originating Invoice,Matter,1
+223,Facility Restructuring Agreement,Matter,1
+225,Addendum to SLA,Matter,1
+227,Evaluation_Taxed Disbursements,Matter,1
+229,Deposit Proof of Payment,Client Matter Invoice,1
+231,Acknowledgement of Debt (AOD),Client,1
+233,Additional SARS documents,Client,1
+235,SIC Court Order,Matter,1
+237,Non-Disclosure Agreement (NDA),Client,1
+239,Mediation Certificate / Agreement,Matter,1
+241,Reconciliation of RAF Remittance,Client,1
