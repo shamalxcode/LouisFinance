@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { useRouter } from "next/navigation"
 
 import { Button, ButtonLink } from "@/components/ui/button"
 import { Field, TextInput } from "@/components/ui/field"
@@ -20,14 +19,11 @@ const STEPS: Record<Method, [string, string]> = {
   email: ["Email and password checked", "Loading your matters"],
 }
 
-const AUTO_OPEN_MS = 900
-
 /**
  * Demo sign-in. No real authentication: it plays a short progress sequence and then
- * opens the dashboard. Replace `begin()` with your auth call (NextAuth, MSAL, etc.).
+ * waits for "Open your dashboard". Replace `begin()` with your auth call (NextAuth, MSAL, etc.).
  */
 export function SignInForm() {
-  const router = useRouter()
   const [stage, setStage] = useState<Stage>(0)
   const [method, setMethod] = useState<Method>("email")
   const [email, setEmail] = useState("demo@yourfirm.com")
@@ -40,13 +36,6 @@ export function SignInForm() {
   }
 
   useEffect(() => clearTimers, [])
-
-  // Once everything is ready, open the dashboard automatically.
-  useEffect(() => {
-    if (stage !== 3) return
-    const t = setTimeout(() => router.push(ROUTES.dashboard), AUTO_OPEN_MS)
-    return () => clearTimeout(t)
-  }, [stage, router])
 
   const begin = (how: Method) => {
     clearTimers()

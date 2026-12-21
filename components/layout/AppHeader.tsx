@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -20,16 +20,36 @@ export function AppHeader() {
   const pathname = usePathname()
   const notifications = useNotifications()
   const { open, close } = notifications
+  const [accountOpen, setAccountOpen] = useState(false)
+  const accountRef = useRef<HTMLDivElement>(null)
 
-  // Esc closes the panel.
+  // Esc closes the panel or the account menu.
   useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close()
+    if (!open && !accountOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return
+      close()
+      setAccountOpen(false)
+    }
     document.addEventListener("keydown", onKey)
     return () => document.removeEventListener("keydown", onKey)
-  }, [open, close])
+  }, [open, accountOpen, close])
+
+  useEffect(() => {
+    if (!accountOpen) return
+    const onPointer = (e: MouseEvent) => {
+      if (!accountRef.current?.contains(e.target as Node)) setAccountOpen(false)
+    }
+    document.addEventListener("mousedown", onPointer)
+    return () => document.removeEventListener("mousedown", onPointer)
+  }, [accountOpen])
 
   const { unreadCount } = notifications
+
+  // The dashboard layout can stay mounted while the login page is shown, so close the menu on every route change.
+  useEffect(() => {
+    setAccountOpen(false)
+  }, [pathname])
 
   return (
     <header className="sticky top-0 z-30 shrink-0 bg-navy text-white">
@@ -63,7 +83,10 @@ export function AppHeader() {
         <div className="ml-auto flex items-center gap-2">
           <button
             type="button"
-            onClick={notifications.toggle}
+            onClick={() => {
+              setAccountOpen(false)
+              notifications.toggle()
+            }}
             aria-expanded={open}
             aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications"}
             className={iconButton}
@@ -75,9 +98,36 @@ export function AppHeader() {
               </span>
             )}
           </button>
-          <Link href={ROUTES.signIn} aria-label="Your account, sign out" className={iconButton}>
-            <Icon name="user" />
-          </Link>
+          <div ref={accountRef} className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                close()
+                setAccountOpen((v) => !v)
+              }}
+              aria-expanded={accountOpen}
+              aria-haspopup="menu"
+              aria-label="Your account"
+              className={iconButton}
+            >
+              <Icon name="user" />
+            </button>
+            {accountOpen && (
+              <div
+                role="menu"
+                className="absolute top-[calc(100%+8px)] right-0 z-40 min-w-[160px] rounded-[10px] border border-line bg-white py-1.5 shadow-[0_12px_28px_rgba(18,41,77,0.18)]"
+              >
+                <Link
+                  role="menuitem"
+                  href={ROUTES.signIn}
+                  onClick={() => setAccountOpen(false)}
+                  className="block px-4 py-2.5 text-[15px] font-semibold text-ink no-underline hover:bg-brand-wash"
+                >
+                  Sign out
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
