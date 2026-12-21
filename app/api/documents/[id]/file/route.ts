@@ -23,7 +23,8 @@ export function GET(_request: NextRequest, ctx: RouteContext<"/api/documents/[id
     if (!row || row.is_deleted) return fail(404, "Document not found.")
     if (!row.document_path) return fail(404, "This document's file is missing.")
 
-    const typeName = (row.document_type as { name: string } | null)?.name
+    const related = row.document_type as { name: string } | { name: string }[] | null
+    const typeName = Array.isArray(related) ? related[0]?.name : related?.name
     const original = (row.file_name as string) || "document.pdf"
     const ext = original.includes(".") ? original.slice(original.lastIndexOf(".")) : ".pdf"
     const label = safeName(typeName || original.replace(/\.[^.]+$/, "")) || "document"
