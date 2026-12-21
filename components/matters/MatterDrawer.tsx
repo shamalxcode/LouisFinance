@@ -52,7 +52,7 @@ export function MatterDrawer({ matter, onClose }: MatterDrawerProps) {
               {!submitted ? (
                 <>
                   <ButtonLink variant="primary" href={addDocumentsHref(matter)}>
-                    {matter.status === "Failed" ? "Try again" : "Continue this draft"}
+                    Continue this draft
                   </ButtonLink>
                   {matter.kind === "draft" && <ButtonLink href={editAnswersHref(matter)}>Change the answers</ButtonLink>}
                   {matter.draftId !== null && matter.source !== "Not added yet" && (
