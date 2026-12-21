@@ -23,7 +23,16 @@ export function SignInHero() {
         </div>
       </div>
 
-      <p className="text-sm text-sky-pale">© 2026 Louis Finance. Sample data shown.</p>
+      <a
+        href="https://www.xcodewebsolutions.com/"
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-sky-pale no-underline hover:text-white"
+      >
+        <span>© 2026 - 2027 Designed and developed by</span>
+        <img src="/brand/xcode-mark.png" alt="" width={22} height={23} className="h-[22px] w-auto" />
+        <span className="font-semibold text-white">Xcode Web Solutions LLP</span>
+      </a>
     </section>
   )
 }
