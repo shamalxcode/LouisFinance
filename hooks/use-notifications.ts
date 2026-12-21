@@ -6,9 +6,8 @@ import type { AppNotification } from "@/data/notifications"
 import type { ActivityFeed } from "@/data/activity-feed"
 import { useLive } from "@/hooks/use-live"
 
-export type NotificationFilter = "all" | "mine"
-
 const READ_KEY = "louis-finance-read-notices"
+const SHOWN = 10
 
 const readIds = (): Record<number, boolean> => {
   if (typeof window === "undefined") return {}
@@ -32,9 +31,8 @@ const storeIds = (read: Record<number, boolean>) => {
 /** The header bell. New events arrive every few seconds and stay unread until opened. */
 export function useNotifications() {
   const feed = useLive<ActivityFeed>("/api/activity")
-  const items = feed.data?.notices ?? []
+  const items = (feed.data?.notices ?? []).slice(0, SHOWN)
   const [open, setOpen] = useState(false)
-  const [filter, setFilter] = useState<NotificationFilter>("all")
   const [read, setRead] = useState<Record<number, boolean>>({})
 
   useEffect(() => {
@@ -47,16 +45,13 @@ export function useNotifications() {
   }
 
   const isUnread = (n: AppNotification) => !read[n.id]
-  const visible = items.filter((n) => filter === "all" || n.needsYou)
 
   return {
     open,
-    filter,
     unreadCount: items.filter(isUnread).length,
-    visible,
+    items,
     isUnread,
     loading: feed.loading,
-    setFilter,
     toggle: () => setOpen((o) => !o),
     close: () => setOpen(false),
     markAllRead: () => remember({ ...read, ...Object.fromEntries(items.map((n) => [n.id, true])) }),

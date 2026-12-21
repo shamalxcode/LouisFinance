@@ -1,18 +1,15 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Link from "next/link"
 
 import type { AppNotification } from "@/data/notifications"
-import type { NotificationFilter } from "@/hooks/use-notifications"
-import { Chip } from "@/components/ui/chip"
 import { LinkButton } from "@/components/ui/text-link"
 import { cn } from "@/lib/utils"
 
 interface NotificationsPanelProps {
   items: AppNotification[]
-  filter: NotificationFilter
   isUnread: (n: AppNotification) => boolean
-  onFilter: (f: NotificationFilter) => void
   onMarkAllRead: () => void
   onOpenItem: (id: number) => void
   onClose: () => void
@@ -21,13 +18,24 @@ interface NotificationsPanelProps {
 /** Dropdown panel opened from the bell in the header. */
 export function NotificationsPanel({
   items,
-  filter,
   isUnread,
-  onFilter,
   onMarkAllRead,
   onOpenItem,
   onClose,
 }: NotificationsPanelProps) {
+  const [maxHeight, setMaxHeight] = useState<number>()
+
+  useEffect(() => {
+    const fit = () => {
+      const header = document.querySelector("header")
+      const below = header?.getBoundingClientRect().bottom ?? 84
+      setMaxHeight(Math.max(180, window.innerHeight - below - 16))
+    }
+    fit()
+    window.addEventListener("resize", fit)
+    return () => window.removeEventListener("resize", fit)
+  }, [])
+
   return (
     <>
       <button
@@ -38,27 +46,24 @@ export function NotificationsPanel({
       />
       <section
         aria-label="Notifications"
-        className="absolute top-[calc(100%+8px)] right-[max(16px,calc(50%-628px))] w-[min(440px,calc(100%-32px))] animate-drop overflow-hidden rounded-[14px] bg-white text-ink shadow-[0_24px_60px_rgba(12,26,50,0.32)]"
+        style={maxHeight ? { maxHeight } : undefined}
+        className="absolute top-[calc(100%+8px)] right-[max(16px,calc(50%-628px))] z-40 flex max-h-[calc(100dvh-7.5rem)] w-[min(440px,calc(100%-32px))] animate-drop flex-col overflow-hidden rounded-[14px] bg-white text-ink shadow-[0_24px_60px_rgba(12,26,50,0.32)]"
       >
-        <div className="flex items-center justify-between gap-3 pt-5 pr-5 pb-3 pl-6">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-6 py-4">
           <h2>Notifications</h2>
           <LinkButton onClick={onMarkAllRead}>Mark all as read</LinkButton>
         </div>
-        <div className="flex gap-2 border-b border-line-soft px-6 pb-3.5">
-          <Chip active={filter === "all"} onClick={() => onFilter("all")}>
-            All
-          </Chip>
-          <Chip active={filter === "mine"} onClick={() => onFilter("mine")}>
-            Needs you
-          </Chip>
-        </div>
-        <div className="max-h-[520px] overflow-y-auto pb-2">
+        <div className="min-h-0 overflow-y-auto">
           {items.length === 0 && <p className="px-6 py-8 text-subtle">Nothing new yet.</p>}
           {items.map((n, i) => {
             const showDay = i === 0 || n.day !== items[i - 1].day
             return (
               <div key={n.id}>
-                {showDay && <p className="px-6 pt-4 pb-1 text-[13px] text-subtle">{n.day}</p>}
+                {showDay && (
+                  <p className="sticky top-0 border-b border-line bg-[#e7eef8] px-6 py-2 text-[13px] font-bold tracking-[0.01em] text-navy">
+                    {n.day}
+                  </p>
+                )}
                 <Link
                   href={n.href}
                   onClick={() => onOpenItem(n.id)}

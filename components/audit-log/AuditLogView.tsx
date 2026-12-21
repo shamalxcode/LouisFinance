@@ -2,6 +2,7 @@
 
 import { PageHeader } from "@/components/layout/PageHeader"
 import { Button } from "@/components/ui/button"
+import { Pagination } from "@/components/ui/pagination"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useAuditLog } from "@/hooks/use-audit-log"
 import { AuditEntryRow } from "./AuditEntryRow"
@@ -79,10 +80,15 @@ export function AuditLogView() {
                 </div>
               ))}
           </div>
-          {log.entries.length > 0 && (
-            <p className="text-subtle">
-              {log.entries.length} of {log.totalCount} entries shown.
-            </p>
+          {log.matchedCount > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="text-subtle">
+                {log.matchedCount === log.totalCount
+                  ? `Showing ${log.from} to ${log.to} of ${log.matchedCount} entries.`
+                  : `Showing ${log.from} to ${log.to} of ${log.matchedCount} matching entries (${log.totalCount} in all).`}
+              </p>
+              <Pagination page={log.page} pageCount={log.pageCount} onPageChange={log.setPage} />
+            </div>
           )}
         </>
       )}

@@ -291,7 +291,7 @@ function MatterForm({
         <div className="flex flex-col gap-3 pt-1">
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary" disabled={!complete || busy !== null} onClick={() => run("next")}>
-              {busy === "next" ? "Saving..." : "Upload documents"}
+              {busy === "next" ? "Saving..." : "Add documents"}
             </Button>
             <Button disabled={busy !== null} onClick={() => run("save")}>
               {busy === "save" ? "Saving..." : saved ? "Draft saved" : "Save draft"}

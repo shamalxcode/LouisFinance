@@ -1,7 +1,7 @@
 "use client"
 
-import { useRouter, useSearchParams } from "next/navigation"
-import { useMemo, useState } from "react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import { PageBack } from "@/components/layout/PageBack"
 import { PageHeader } from "@/components/layout/PageHeader"
@@ -108,6 +108,8 @@ function ReviewDesk({
   const review = useDocumentReview(documents, onReload)
   const checklist = useMemo(() => buildChecklist(required, documents), [required, documents])
   const router = useRouter()
+  const pathname = usePathname()
+  const seenPath = useRef(pathname)
   const [submitting, setSubmitting] = useState(false)
   const [submitMsg, setSubmitMsg] = useState<string | null>(null)
 
@@ -159,8 +161,37 @@ function ReviewDesk({
     }
   }
 
+  useEffect(() => {
+    if (status === "Submitted") setSubmitting(false)
+  }, [status])
+
+  useEffect(() => {
+    if (seenPath.current === pathname) return
+    seenPath.current = pathname
+    setSubmitting(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!submitting) return
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    const block = (event: Event) => {
+      event.preventDefault()
+      event.stopPropagation()
+    }
+    const types = ["keydown", "keyup", "keypress", "click", "auxclick", "contextmenu", "pointerdown", "pointerup"] as const
+    for (const type of types) window.addEventListener(type, block, true)
+    return () => {
+      for (const type of types) window.removeEventListener(type, block, true)
+    }
+  }, [submitting])
+
   return (
     <>
+      <div
+        inert={submitting || undefined}
+        aria-busy={submitting}
+        className={`flex flex-col gap-[26px]${submitting ? " pointer-events-none" : ""}`}
+      >
       <PageHeader
         className="[&>div]:gap-2"
         title={title}
@@ -302,6 +333,8 @@ function ReviewDesk({
           )}
         </section>
       </div>
+      </div>
+      {submitting && <div className="fixed inset-0 z-[80]" aria-hidden="true" />}
     </>
   )
 }

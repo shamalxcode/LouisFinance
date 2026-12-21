@@ -8,6 +8,7 @@ import type { ActivityFeed } from "@/data/activity-feed"
 import { useLive } from "@/hooks/use-live"
 
 const COPY_MESSAGE_MS = 2500
+const PAGE_SIZE = 10
 
 const toTsv = (entries: AuditEntry[]) => {
   const quote = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`
@@ -23,6 +24,7 @@ export function useAuditLog() {
   const all = useMemo(() => feed.data?.entries ?? [], [feed.data])
   const [query, setQuery] = useState("")
   const [kind, setKind] = useState<"All" | AuditKind>("All")
+  const [page, setPage] = useState(0)
   const [undone, setUndone] = useState<Record<string, boolean>>({})
   const [undoError, setUndoError] = useState("")
   const [copyMessage, setCopyMessage] = useState("")
@@ -31,11 +33,15 @@ export function useAuditLog() {
   useEffect(() => () => clearTimeout(copyTimer.current), [])
 
   const q = query.trim().toLowerCase()
-  const entries = all.filter(
+  const matched = all.filter(
     (r) =>
       (kind === "All" || r.kind === kind) &&
       (!q || [r.who, r.title, r.from, r.to, r.note, r.source, r.matter].join(" ").toLowerCase().includes(q)),
   )
+  const pageCount = Math.max(1, Math.ceil(matched.length / PAGE_SIZE))
+  const currentPage = Math.min(page, pageCount - 1)
+  const start = currentPage * PAGE_SIZE
+  const entries = matched.slice(start, start + PAGE_SIZE)
 
   const undo = async (r: AuditEntry) => {
     if (!r.canUndo || r.fieldId == null || r.documentId == null || undone[r.id]) return
@@ -59,7 +65,7 @@ export function useAuditLog() {
       copyTimer.current = setTimeout(() => setCopyMessage(""), COPY_MESSAGE_MS)
     }
     try {
-      await navigator.clipboard.writeText(toTsv(entries))
+      await navigator.clipboard.writeText(toTsv(matched))
       show("Copied, paste into Excel")
     } catch {
       show("Copying is blocked here")
@@ -74,17 +80,30 @@ export function useAuditLog() {
     query,
     kind,
     entries,
+    matchedCount: matched.length,
     totalCount: all.length,
+    page: currentPage,
+    pageCount,
+    from: matched.length === 0 ? 0 : start + 1,
+    to: Math.min(matched.length, start + PAGE_SIZE),
+    setPage,
     copyMessage,
     undoError,
     hasFilters,
     canUndo: (r: AuditEntry) => !!r.canUndo && !undone[r.id],
     wasUndone: (r: AuditEntry) => !!undone[r.id],
-    setQuery,
-    setKind,
+    setQuery: (value: string) => {
+      setQuery(value)
+      setPage(0)
+    },
+    setKind: (value: "All" | AuditKind) => {
+      setKind(value)
+      setPage(0)
+    },
     clearFilters: () => {
       setQuery("")
       setKind("All")
+      setPage(0)
     },
     undo,
     copy,

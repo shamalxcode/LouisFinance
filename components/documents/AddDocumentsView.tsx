@@ -106,7 +106,7 @@ function DocumentsDesk({ draft, type, legal, required }: { draft: Draft; type: s
           ? "Every document is in"
           : documents.length > 0
             ? "A few documents still to upload"
-            : "Upload the documents"
+            : "Add the documents"
 
   const saveDraft = async () => {
     setProblem(null)

@@ -233,7 +233,7 @@ export async function loadActivity(): Promise<ActivityFeed> {
 
   return {
     entries,
-    notices: notices.slice(0, 30).map((n) => ({
+    notices: notices.slice(0, 10).map((n) => ({
       id: n.id,
       day: n.day,
       time: n.time,

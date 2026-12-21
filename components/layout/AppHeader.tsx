@@ -117,14 +117,17 @@ export function AppHeader() {
                 role="menu"
                 className="absolute top-[calc(100%+8px)] right-0 z-40 min-w-[160px] rounded-[10px] border border-line bg-white py-1.5 shadow-[0_12px_28px_rgba(18,41,77,0.18)]"
               >
-                <Link
+                <button
+                  type="button"
                   role="menuitem"
-                  href={ROUTES.signIn}
-                  onClick={() => setAccountOpen(false)}
-                  className="block px-4 py-2.5 text-[15px] font-semibold text-ink no-underline hover:bg-brand-wash"
+                  onClick={() => {
+                    setAccountOpen(false)
+                    window.location.assign(ROUTES.signIn)
+                  }}
+                  className="block w-full cursor-pointer border-0 bg-transparent px-4 py-2.5 text-left text-[15px] font-semibold text-ink hover:bg-brand-wash"
                 >
                   Sign out
-                </Link>
+                </button>
               </div>
             )}
           </div>
@@ -133,10 +136,8 @@ export function AppHeader() {
 
       {open && (
         <NotificationsPanel
-          items={notifications.visible}
-          filter={notifications.filter}
+          items={notifications.items}
           isUnread={notifications.isUnread}
-          onFilter={notifications.setFilter}
           onMarkAllRead={notifications.markAllRead}
           onOpenItem={notifications.openItem}
           onClose={close}
