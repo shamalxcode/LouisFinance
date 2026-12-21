@@ -142,3 +142,26 @@
   background: linear-gradient(rgba(31, 86, 192, 0), rgba(31, 86, 192, 0.3));
   border-bottom: 3px solid #1f56c0;
 }
+
+@keyframes scan-beam {
+  from {
+    top: 0;
+  }
+  to {
+    top: 72%;
+  }
+}
+
+.scan-beam {
+  top: 0;
+  height: 28%;
+  margin-top: 0;
+  animation: scan-beam 1.7s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-beam {
+    animation: none;
+    top: 42%;
+  }
+}

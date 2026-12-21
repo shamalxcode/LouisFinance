@@ -27,12 +27,17 @@ export function CheckDetailsView() {
 
 function CheckDetailsInner() {
   const params = useSearchParams()
+  const router = useRouter()
   const parsed = Number.parseInt(params.get("draft") ?? "", 10)
   const draftId = Number.isInteger(parsed) && parsed > 0 ? parsed : null
 
   const draft = useFetch<Draft>(draftId ? `/api/drafts/${draftId}` : null)
   const lookups = useFetch<Lookups>("/api/lookups")
   const found = useFetch<DraftDocuments>(draftId ? `/api/drafts/${draftId}/documents` : null)
+
+  useEffect(() => {
+    if (found.data?.status === "Failed") router.replace(ROUTES.matters)
+  }, [found.data?.status, router])
 
   const d = draft.data
   const requirements = useFetch<RequiredDocument[]>(
@@ -57,7 +62,7 @@ function CheckDetailsInner() {
       </Notice>
     )
   }
-  if (!d || !lookups.data || found.loading || !found.data) return <ReviewSkeleton />
+  if (!d || !lookups.data || found.loading || !found.data || found.data.status === "Failed") return <ReviewSkeleton />
   if (!found.data.matterId || found.data.documents.length === 0) {
     return (
       <Notice
@@ -156,6 +161,15 @@ function ReviewDesk({
       await api(`/api/matters/${matterId}/submit`, { method: "POST", body: { action: "submit" } })
       router.push(ROUTES.matters)
     } catch (e) {
+      try {
+        const latest = await api<DraftDocuments>(`/api/drafts/${draft.id}/documents`)
+        if (latest.status === "Failed") {
+          router.replace(ROUTES.matters)
+          return
+        }
+      } catch {
+        // Show the submit error if the matter status cannot be read.
+      }
       setSubmitMsg((e as Error).message)
       setSubmitting(false)
     }

@@ -167,7 +167,7 @@ export async function loadActivity(): Promise<ActivityFeed> {
         time: w.time,
         title: "Reading failed",
         sub: labelOf(m),
-        href: hrefFor(m.origin_draft_id, "check"),
+        href: "/matters",
         needsYou: true,
         at: w.at,
       },

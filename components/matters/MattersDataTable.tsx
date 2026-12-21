@@ -103,34 +103,40 @@ export function MattersDataTable({ rows, loading, onSort, onOpen, onClear, noMat
             rows.map((m) => (
               <tr key={m.id} className="group">
                 <td className={td}>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      title="View details"
-                      aria-label={`View details for ${m.name}, ${m.ref}`}
-                      onClick={() => onOpen(m.id)}
-                      className={actionButton}
-                    >
-                      <Icon name="eye" />
-                    </button>
-                    <Link
-                      href={addDocumentsHref(m)}
-                      title="Upload documents"
-                      aria-label={`Upload documents for ${m.name}, ${m.ref}`}
-                      className={actionButton}
-                    >
-                      <Icon name="file" />
-                    </Link>
-                  </div>
+                  {m.status !== "Failed" && (
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        title="View details"
+                        aria-label={`View details for ${m.name}, ${m.ref}`}
+                        onClick={() => onOpen(m.id)}
+                        className={actionButton}
+                      >
+                        <Icon name="eye" />
+                      </button>
+                      <Link
+                        href={addDocumentsHref(m)}
+                        title="Upload documents"
+                        aria-label={`Upload documents for ${m.name}, ${m.ref}`}
+                        className={actionButton}
+                      >
+                        <Icon name="file" />
+                      </Link>
+                    </div>
+                  )}
                 </td>
                 <th scope="row" className={td}>
-                  <button
-                    type="button"
-                    onClick={() => onOpen(m.id)}
-                    className="min-h-6 cursor-pointer border-0 bg-transparent p-0 text-left font-semibold hover:text-brand hover:underline"
-                  >
-                    {m.name}
-                  </button>
+                  {m.status === "Failed" ? (
+                    <span className="font-semibold">{m.name}</span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onOpen(m.id)}
+                      className="min-h-6 cursor-pointer border-0 bg-transparent p-0 text-left font-semibold hover:text-brand hover:underline"
+                    >
+                      {m.name}
+                    </button>
+                  )}
                   <span className={note}>{m.ref}</span>
                 </th>
                 <td className={td}>

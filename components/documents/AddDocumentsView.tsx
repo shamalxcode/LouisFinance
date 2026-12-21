@@ -1,6 +1,6 @@
 "use client"
 
-import { useSearchParams } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { useMemo, useRef, useState, useEffect } from "react"
 
 import { PageBack } from "@/components/layout/PageBack"
@@ -81,6 +81,7 @@ export function AddDocumentsView() {
 }
 
 function DocumentsDesk({ draft, type, legal, required }: { draft: Draft; type: string; legal: string; required: RequiredDocument[] }) {
+  const router = useRouter()
   const [saved, setSaved] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -89,6 +90,11 @@ function DocumentsDesk({ draft, type, legal, required }: { draft: Draft; type: s
   // Documents already read (from this visit or an earlier one). Reloaded whenever a file finishes.
   const found = useFetch<DraftDocuments>(`/api/drafts/${draft.id}/documents`)
   const upload = useMatterUpload(draft.id, found.reload)
+  const readFailed = upload.items.some((item) => item.stage === "Could not read this file")
+
+  useEffect(() => {
+    if (found.data?.status === "Failed" || readFailed) router.replace(ROUTES.matters)
+  }, [found.data?.status, readFailed, router])
   const documents = useMemo(() => found.data?.documents ?? [], [found.data])
   const checklist = useMemo(() => buildChecklist(required, documents), [required, documents])
   const editable = found.data?.status !== "Submitted"
@@ -131,10 +137,10 @@ function DocumentsDesk({ draft, type, legal, required }: { draft: Draft; type: s
     }
   }
 
-  if (found.loading) return <DesksSkeleton />
+  if (found.loading || found.data?.status === "Failed" || readFailed) return <DesksSkeleton />
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4">
+    <div className="flex min-h-full flex-1 flex-col gap-3">
       <PageHeader
         className="shrink-0 [&>div]:gap-2"
         title={title}
@@ -147,10 +153,10 @@ function DocumentsDesk({ draft, type, legal, required }: { draft: Draft; type: s
           </>
         }
       />
-      <div className="flex min-h-0 flex-1 items-stretch gap-x-10">
-        <div className="flex min-h-0 min-w-0 flex-[1.75_1_480px] flex-col gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-6 lg:min-h-0 lg:flex-row lg:items-stretch lg:gap-x-8 xl:gap-x-10">
+        <div className="flex min-h-[320px] min-w-0 flex-1 flex-col gap-2 lg:flex-[1.75_1_420px]">
           <DocumentDesk
-            className="h-auto min-h-0 flex-1"
+            className="min-h-[280px]"
             items={upload.items}
             documentCount={documents.length}
             onFiles={(files) => void upload.addFiles(files)}
@@ -177,7 +183,7 @@ function DocumentsDesk({ draft, type, legal, required }: { draft: Draft; type: s
           )}
         </div>
 
-        <aside className="flex min-h-0 min-w-0 flex-[1_1_330px] flex-col gap-6 overflow-y-auto">
+        <aside className="flex min-w-0 flex-col gap-6 lg:min-h-0 lg:flex-[1_1_280px] lg:overflow-y-auto">
           <DocumentChecklist checklist={checklist} busy={upload.busy} onBrowse={addOne} />
           <ReadDocuments
             documents={checklist.extras}

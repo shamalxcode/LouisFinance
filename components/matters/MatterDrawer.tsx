@@ -47,6 +47,7 @@ export function MatterDrawer({ matter, onClose }: MatterDrawerProps) {
               </dd>
             </dl>
 
+            {matter.status !== "Failed" && (
             <div className="mt-auto flex flex-col gap-2.5">
               {!submitted ? (
                 <>
@@ -70,6 +71,7 @@ export function MatterDrawer({ matter, onClose }: MatterDrawerProps) {
               )}
               <ButtonLink href={ROUTES.auditLog}>See who changed what</ButtonLink>
             </div>
+            )}
           </>
         )}
       </SheetContent>

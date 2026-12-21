@@ -27,7 +27,7 @@ function Row({
         {row.state === "check" && <ProblemBadge />}
       </span>
       <span className="min-w-0">
-        <span className="block font-semibold">{row.title}</span>
+        <span className="block font-semibold break-words">{row.title}</span>
         <span className="block text-sm [overflow-wrap:anywhere] text-subtle">{row.subtitle}</span>
         {row.document && <DocStats doc={row.document} />}
       </span>
@@ -49,9 +49,9 @@ export function DocumentChecklist({ checklist, busy, onBrowse }: DocumentCheckli
 
   return (
     <section>
-      <div className="flex items-baseline justify-between pb-3">
-        <h2>Documents needed</h2>
-        <span className="text-subtle">
+      <div className="flex items-baseline justify-between gap-3 pb-3">
+        <h2 className="min-w-0">Documents needed</h2>
+        <span className="shrink-0 text-subtle">
           {checklist.met} of {checklist.total}
         </span>
       </div>

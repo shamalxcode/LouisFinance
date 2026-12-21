@@ -70,7 +70,7 @@ export function GET() {
         const name = m.client_name?.trim() || ref
         const note =
           m.status === "Failed"
-            ? "Reading failed, try again"
+            ? "Reading failed"
             : live.length === 0
               ? "Documents still to add"
               : waiting > 0
@@ -78,7 +78,12 @@ export function GET() {
                   ? "1 detail to check"
                   : `${waiting} details to check`
                 : "Documents are in, check the details"
-        const href = m.status === "Failed" || live.length === 0 ? documentsHref(m.origin_draft_id) : checkDetailsHref(m.origin_draft_id)
+        const href =
+          m.status === "Failed"
+            ? ROUTES.matters
+            : live.length === 0
+              ? documentsHref(m.origin_draft_id)
+              : checkDetailsHref(m.origin_draft_id)
         return [{ name, note, href, at: m.updated_at ?? m.created_at }]
       }),
       ...openDrafts.map((d) => {
